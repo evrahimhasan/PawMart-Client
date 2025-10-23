@@ -4,6 +4,9 @@ import Home from "../pages/Home";
 import About from "../components/About";
 import Career from "../components/Career";
 import PlantDetails from "../pages/PlantDetails";
+import Login from "../pages/Login";
+import SignUp from "../pages/SignUp";
+import Profile from "../pages/Profile";
 
 
 
@@ -26,9 +29,21 @@ export const router = createBrowserRouter([
                 element: <Career></Career>
             },
             {
+                path: '/login',
+                element: <Login></Login>
+            },
+            {
+                path: '/signup',
+                element: <SignUp></SignUp>
+            },
+            {
+                path: '/profile',
+                element: <Profile></Profile>
+            },
+            {
                 path: '/plants/:plantId',
                 element: <PlantDetails></PlantDetails>
-            }
+            },
         ]
     },
     {
