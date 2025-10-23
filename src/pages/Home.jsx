@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import Swiper from '../components/Swiper';
+import PlantCare from '../components/PlantCare';
 
 const Home = () => {
     const [plants, setPlants] = useState([]);
@@ -45,8 +46,7 @@ const Home = () => {
                 py-3 px-4 text-[16px] text-white">Show All</Link>
                 </div>
 
-
-
+                <PlantCare></PlantCare>
 
             </div>
         </>

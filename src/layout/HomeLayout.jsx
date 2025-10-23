@@ -7,11 +7,11 @@ import Footer from '../components/Footer';
 const HomeLayout = () => {
     return (
         <div>
+            <nav className='w-11/12 mx-auto my-3'>
+                <Navbar></Navbar>
+            </nav>
             <header>
                 <Header></Header>
-                <nav className='w-11/12 mx-auto my-3'>
-                    <Navbar></Navbar>
-                </nav>
             </header>
             <main className='w-11/12 mx-auto my-3'>
                 <Outlet></Outlet>
