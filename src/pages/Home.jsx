@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import Swiper from '../components/Swiper';
 import PlantCare from '../components/PlantCare';
+import MeetExperts from '../components/MeetExperts';
+import PlantOfWeek from '../components/PlantOfWeek';
 
 const Home = () => {
     const [plants, setPlants] = useState([]);
@@ -47,6 +49,10 @@ const Home = () => {
                 </div>
 
                 <PlantCare></PlantCare>
+
+                <MeetExperts></MeetExperts>
+
+                <PlantOfWeek></PlantOfWeek>
 
             </div>
         </>
