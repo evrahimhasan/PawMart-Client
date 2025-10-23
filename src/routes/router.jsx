@@ -1,12 +1,11 @@
 import { createBrowserRouter } from "react-router";
 import HomeLayout from "../layout/HomeLayout";
 import Home from "../pages/Home";
-import About from "../components/About";
-import Career from "../components/Career";
 import PlantDetails from "../pages/PlantDetails";
 import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
-import Profile from "../pages/Profile";
+import MyProfile from "../pages/MyProfile";
+import Plants from "../pages/Plants";
 
 
 
@@ -21,12 +20,12 @@ export const router = createBrowserRouter([
                 element: <Home></Home>
             },
             {
-                path: '/about',
-                element: <About></About>
+                path: '/plants',
+                element: <Plants></Plants>
             },
             {
-                path: '/career',
-                element: <Career></Career>
+                path: '/myprofile',
+                element: <MyProfile></MyProfile>
             },
             {
                 path: '/login',
@@ -35,10 +34,6 @@ export const router = createBrowserRouter([
             {
                 path: '/signup',
                 element: <SignUp></SignUp>
-            },
-            {
-                path: '/profile',
-                element: <Profile></Profile>
             },
             {
                 path: '/plants/:plantId',

@@ -1,11 +1,11 @@
 import React from 'react';
 
-const Profile = () => {
+const MyProfile = () => {
     return (
         <div>
-            <h1>profile page</h1>
+            My Profile here
         </div>
     );
 };
 
-export default Profile;
+export default MyProfile;
