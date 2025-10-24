@@ -20,10 +20,10 @@ const Home = () => {
                 <section className="text-center">
                     <h2 className="text-3xl font-bold text-green-700 mb-6">Top Rated Indoor Plants</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {plants.slice(0, 6).map((plant) => (
+                        {plants.slice(0, 3).map((plant) => (
                             <div
                                 key={plant.plantId}
-                                className="border rounded-2xl p-4 shadow hover:shadow-lg transition bg-white"
+                                className="rounded-2xl p-4 shadow hover:shadow-lg transition bg-white"
                             >
                                 <img
                                     src={plant.image}

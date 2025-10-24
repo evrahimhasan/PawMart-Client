@@ -18,7 +18,7 @@ const Plants = () => {
                     {plants.map((plant) => (
                         <div
                             key={plant.plantId}
-                            className="border rounded-2xl p-4 shadow hover:shadow-lg transition bg-white"
+                            className="rounded-2xl p-4 shadow hover:shadow-lg transition bg-white"
                         >
                             <img
                                 src={plant.image}

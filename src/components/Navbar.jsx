@@ -16,11 +16,11 @@ const Navbar = () => {
 
     }
     return (
-        <div className="flex justify-between items-center">
-            <div className=''>{user && user.email}</div>
-            {/* <div className=''>
+        <div className="flex flex-col gap-3 md:flex-row justify-between items-center">
+            {/* <div className=''>{user && user.email}</div> */}
+            <div className=''>
                 <h1 className='text-green-600 font-extrabold text-2xl'>GreenNest</h1>
-            </div> */}
+            </div>
             <div className="nav flex gap-5">
                 <NavLink to="/" className={({ isActive }) => isActive ?
                     "text-green-500 underline" : ""}>Home</NavLink>
@@ -39,7 +39,7 @@ const Navbar = () => {
                                 <div className="w-10 rounded-full">
                                     <img
                                         alt="User Avatar"
-                                        src={user.photoURL}
+                                        src={user.photoURL || 'https://img.icons8.com/?size=64&id=115318&format=png'}
                                     />
                                 </div>
                             </div>
@@ -61,24 +61,16 @@ const Navbar = () => {
                             </ul>
 
                         </div>
-                    )
-                        // <div className="login-btn">
-                        //     <Link onClick={handleLogout} className="btn btn-primary px-10 ">LogOut</Link>
-                        // </div>
-                        :
-                        // <div className="login-btn">
-                        //     <Link to='/login' className="btn btn-primary px-10 ">Login</Link>
-                        // </div>
-                        (
-                            <div className='flex gap-3'>
-                                <div className="login-btn">
-                                    <Link to='/login' className="btn btn-primary px-10 ">Login</Link>
-                                </div>
-                                <div className="login-btn">
-                                    <Link to='/signup' className="btn btn-primary px-10 ">Sign Up</Link>
-                                </div>
+                    ) : (
+                        <div className='flex gap-3'>
+                            <div className="login-btn">
+                                <Link to='/login' className="btn btn-primary px-10 ">Login</Link>
                             </div>
-                        )
+                            <div className="login-btn">
+                                <Link to='/signup' className="btn btn-primary px-10 ">Sign Up</Link>
+                            </div>
+                        </div>
+                    )
                 }
 
 

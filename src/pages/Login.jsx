@@ -5,11 +5,12 @@ import { FaEye } from 'react-icons/fa';
 import { IoEyeOff } from 'react-icons/io5';
 
 const Login = () => {
-    const { signIn } = use(AuthContext)
+    const { signIn, googleSignIn } = use(AuthContext)
     const [show, setShow] = useState(false);
     const location = useLocation()
     const navigate = useNavigate()
     console.log(location)
+
     const handleLogin = (e) => {
         e.preventDefault()
         const form = e.target;
@@ -30,6 +31,22 @@ const Login = () => {
                 alert(errorCode, errorMessage)
             });
     }
+
+    const handleGoogleSignIn = () => {
+        googleSignIn()
+            .then(result => {
+                const user = result.user;
+                console.log(user);
+                alert('Google signin successfully')
+                navigate(`${location.state ? location.state : '/'}`)
+            })
+            .catch((error) => {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                alert(errorCode, errorMessage)
+            });
+    }
+
     return (
         <div className='flex justify-center min-h-screen items-center'>
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
@@ -76,7 +93,7 @@ const Login = () => {
                         <div>
                             <button
                                 type="button"
-
+                                onClick={handleGoogleSignIn}
                                 className="flex items-center justify-center gap-3 bg-white text-gray-800 
                             px-5 py-2 rounded-lg w-full font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
                             >
