@@ -1,12 +1,13 @@
 import { use, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { FaEye } from "react-icons/fa";
 import { IoEyeOff } from "react-icons/io5";
 
 const SignUp = () => {
-    const { createUser, setUser } = use(AuthContext)
-    const [show, setShow] = useState(false)
+    const { createUser, setUser, updateUser } = use(AuthContext)
+    const [show, setShow] = useState(false);
+    const navigate = useNavigate()
 
     const handleSignup = (e) => {
         e.preventDefault()
@@ -28,7 +29,15 @@ const SignUp = () => {
             .then(result => {
                 const user = result.user;
                 // console.log(user);
-                setUser(user)
+                updateUser({ displayName: name, photoURL: photo })
+                    .then(() => {
+                        setUser({ ...user, displayName: name, photoURL: photo })
+                        navigate('/')
+                    })
+                    .catch((error) => {
+                        console.log(error);
+                        setUser(user)
+                    });
             })
             .catch((error) => {
                 const errorCode = error.code;

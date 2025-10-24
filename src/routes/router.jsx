@@ -25,10 +25,6 @@ export const router = createBrowserRouter([
                 element: <Plants></Plants>
             },
             {
-                path: '/myprofile',
-                element: <MyProfile></MyProfile>
-            },
-            {
                 path: '/login',
                 element: <Login></Login>
             },
@@ -40,6 +36,12 @@ export const router = createBrowserRouter([
                 path: '/plants/:plantId',
                 element: <PriviteRoute>
                     <PlantDetails></PlantDetails>
+                </PriviteRoute>
+            },
+            {
+                path: '/myprofile',
+                element: <PriviteRoute>
+                    <MyProfile></MyProfile>
                 </PriviteRoute>
             },
         ]

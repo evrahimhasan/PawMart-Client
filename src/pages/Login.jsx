@@ -1,9 +1,12 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
+import { FaEye } from 'react-icons/fa';
+import { IoEyeOff } from 'react-icons/io5';
 
 const Login = () => {
     const { signIn } = use(AuthContext)
+    const [show, setShow] = useState(false);
     const location = useLocation()
     const navigate = useNavigate()
     console.log(location)
@@ -17,6 +20,7 @@ const Login = () => {
             .then(result => {
                 const user = result.user;
                 console.log(user);
+                alert('Logged in successfully')
                 navigate(`${location.state ? location.state : '/'}`)
                 // setUser(user)
             })
@@ -33,24 +37,32 @@ const Login = () => {
                 <form onSubmit={handleLogin} className="card-body">
                     <fieldset className="fieldset">
                         {/* email */}
-                        <label className="label">Email</label>
-                        <input type="email"
-                            name='email'
-                            className="input"
-                            placeholder="Email"
-                            required
-                        />
+                        <div>
+                            <label className="label">Email</label>
+                            <input type="email"
+                                name='email'
+                                className="input"
+                                placeholder="Email"
+                                required
+                            />
+                        </div>
                         {/* password */}
-                        <label className="label">Password</label>
-                        <input type="password"
-                            name='password'
-                            className="input"
-                            placeholder="Password"
-                            required
-                        />
+                        <div className='relative'>
+                            <label className="label">Password</label>
+                            <input type={show ? "text" : "password"}
+                                name='password'
+                                className="input"
+                                placeholder="Password"
+                                required
+                            />
+                            <span onClick={() => setShow(!show)} className="absolute right-7 top-8 cursor-pointer z-50">
+                                {show ? <IoEyeOff className="h-4 w-4"></IoEyeOff> : <FaEye className="h-4 w-4"></FaEye>}
+                            </span>
+                        </div>
+
                         <div><a className="link link-hover">Forgot password?</a></div>
 
-                        <button type='submit' className="btn btn-neutral mt-4">Login</button>
+                        <button type='submit' className="btn  mt-4">Login</button>
 
 
 
