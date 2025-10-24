@@ -51,8 +51,37 @@ const Login = () => {
                         <div><a className="link link-hover">Forgot password?</a></div>
 
                         <button type='submit' className="btn btn-neutral mt-4">Login</button>
-                        <p className='font-semibold pt-5'>Dont’t Have An Account ?
-                            <Link className='text-secondary' to='/signup'> Register</Link></p>
+
+
+
+                        {/* Divider */}
+                        <div className="flex w-full flex-col">
+                            <div className="divider">OR</div>
+                        </div>
+
+
+
+                        <div>
+                            <button
+                                type="button"
+
+                                className="flex items-center justify-center gap-3 bg-white text-gray-800 
+                            px-5 py-2 rounded-lg w-full font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
+                            >
+                                <img
+                                    src="https://www.svgrepo.com/show/475656/google-color.svg"
+                                    alt="google"
+                                    className="w-5 h-5"
+                                />
+                                Continue with Google
+                            </button>
+                        </div>
+
+
+
+
+                        <p className='font-semibold pt-3 text-center'>Dont’t Have An Account ?
+                            <Link className='text-secondary' to='/signup'> Sign Up</Link></p>
                     </fieldset>
                 </form>
             </div>

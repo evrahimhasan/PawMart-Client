@@ -1,9 +1,13 @@
-import { use } from "react";
+import { use, useState } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import { FaEye } from "react-icons/fa";
+import { IoEyeOff } from "react-icons/io5";
 
 const SignUp = () => {
     const { createUser, setUser } = use(AuthContext)
+    const [show, setShow] = useState(false)
+
     const handleSignup = (e) => {
         e.preventDefault()
         console.log(e.target)
@@ -13,6 +17,13 @@ const SignUp = () => {
         const email = form.email.value;
         const password = form.password.value;
         console.log({ name, photo, email, password });
+
+        const regExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{6,}$/;
+        if (!regExp.test(password)) {
+            alert("Password must be at least 6 characters long and include uppercase, lowercase, number, and special character.");
+            return;
+        }
+
         createUser(email, password)
             .then(result => {
                 const user = result.user;
@@ -33,40 +44,51 @@ const SignUp = () => {
                 <form onSubmit={handleSignup} className="card-body">
                     <fieldset className="fieldset">
                         {/* name */}
-                        <label className="label">Name</label>
-                        <input type="text"
-                            name='name'
-                            className="input"
-                            placeholder="Name"
-                            required />
+                        <div>
+                            <label className="label">Name</label>
+                            <input type="text"
+                                name='name'
+                                className="input"
+                                placeholder="Name"
+                                required />
+                        </div>
 
                         {/* Photo URL */}
-                        <label className="label">Photo URl</label>
-                        <input type="text"
-                            name='photo'
-                            className="input"
-                            placeholder="Photo URl"
-                            required />
+                        <div>
+                            <label className="label">Photo URl</label>
+                            <input type="text"
+                                name='photo'
+                                className="input"
+                                placeholder="Photo URl"
+                                required />
+                        </div>
 
                         {/* email */}
-                        <label className="label">Email</label>
-                        <input type="email"
-                            name='email'
-                            className="input"
-                            placeholder="Email"
-                            required />
+                        <div>
+                            <label className="label">Email</label>
+                            <input type="email"
+                                name='email'
+                                className="input"
+                                placeholder="Email"
+                                required />
+                        </div>
 
                         {/* password */}
-                        <label className="label">Password</label>
-                        <input type="password"
-                            name='password'
-                            className="input"
-                            placeholder="Password"
-                            required />
+                        <div className="relative">
+                            <label className="label">Password</label>
+                            <input type={show ? "text" : "password"}
+                                name='password'
+                                className="input"
+                                placeholder="Password"
+                                required />
+                            <span onClick={() => setShow(!show)} className="absolute right-7 top-8 cursor-pointer z-50">
+                                {show ? <IoEyeOff className="h-4 w-4"></IoEyeOff> : <FaEye className="h-4 w-4"></FaEye>}
+                            </span>
+                        </div>
 
 
-                        <button type='submit' className="btn btn-neutral mt-4">Register</button>
-                        <p className='font-semibold pt-5'>Already Have An Account ?
+                        <button type='submit' className="btn btn-neutral mt-4">Sign Up</button>
+                        <p className='font-semibold pt-5 text-center'>Already Have An Account ?
                             <Link className='text-secondary' to='/login'> Login</Link></p>
 
                     </fieldset>
