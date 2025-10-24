@@ -1,12 +1,26 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../provider/AuthProvider';
 
 const Navbar = () => {
+    const { user, logOut } = use(AuthContext)
+    const handleLogout = () => {
+        console.log('user try to logout');
+        logOut()
+            .then(() => {
+                alert('Logged out successfully')
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+
+    }
     return (
         <div className="flex justify-between items-center">
-            <div className=''>
+            <div className=''>{user && user.email}</div>
+            {/* <div className=''>
                 <h1 className='text-green-600 font-extrabold text-2xl'>GreenNest</h1>
-            </div>
+            </div> */}
             <div className="nav flex gap-5">
                 <NavLink to="/" className={({ isActive }) => isActive ?
                     "text-green-500 underline" : ""}>Home</NavLink>
@@ -15,9 +29,24 @@ const Navbar = () => {
                 <NavLink to="/myprofile" className={({ isActive }) => isActive ?
                     "text-green-500 underline" : ""}>My Profile</NavLink>
             </div>
-            <div className="login-btn">
-                <Link to='/auth/login' className="btn btn-primary px-10 ">Login</Link>
+
+            <div className='flex justify-center items-center gap-4'>
+                {
+                    user ?
+                        <div className="login-btn">
+                            <Link onClick={handleLogout} className="btn btn-primary px-10 ">LogOut</Link>
+                        </div>
+                        :
+                        <div className="login-btn">
+                            <Link to='/login' className="btn btn-primary px-10 ">Login</Link>
+                        </div>
+                }
+
+                <div className="login-btn">
+                    <Link to='/signup' className="btn btn-primary px-10 ">Sign Up</Link>
+                </div>
             </div>
+
         </div>
     );
 };

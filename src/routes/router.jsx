@@ -6,6 +6,7 @@ import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
 import MyProfile from "../pages/MyProfile";
 import Plants from "../pages/Plants";
+import PriviteRoute from "../provider/PriviteRoute";
 
 
 
@@ -37,7 +38,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/plants/:plantId',
-                element: <PlantDetails></PlantDetails>
+                element: <PriviteRoute>
+                    <PlantDetails></PlantDetails>
+                </PriviteRoute>
             },
         ]
     },
