@@ -5,7 +5,7 @@ import { FaEye } from "react-icons/fa";
 import { IoEyeOff } from "react-icons/io5";
 
 const SignUp = () => {
-    const { createUser, setUser, updateUser } = use(AuthContext)
+    const { createUser, setUser, updateUser, googleSignIn } = use(AuthContext)
     const [show, setShow] = useState(false);
     const navigate = useNavigate()
 
@@ -44,7 +44,21 @@ const SignUp = () => {
                 const errorMessage = error.message;
                 alert(errorCode, errorMessage)
             });
+    }
 
+    const handleGoogleSignUp = () => {
+        googleSignIn()
+            .then(result => {
+                const user = result.user;
+                console.log(user);
+                alert('Google signin successfully')
+                navigate(`${location.state ? location.state : '/'}`)
+            })
+            .catch((error) => {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                alert(errorCode, errorMessage)
+            });
     }
     return (
         <div className='flex justify-center min-h-screen items-center'>
@@ -95,8 +109,34 @@ const SignUp = () => {
                             </span>
                         </div>
 
+                        <button type='submit' className="btn  mt-4 bg-gradient-to-r from-green-600 to-green-800 text-white">Sign Up</button>
 
-                        <button type='submit' className="btn btn-neutral mt-4">Sign Up</button>
+
+                        {/* Divider */}
+                        <div className="flex w-full flex-col">
+                            <div className="divider">OR</div>
+                        </div>
+
+
+
+                        <div>
+                            <button
+                                type="button"
+                                onClick={handleGoogleSignUp}
+                                className="flex items-center justify-center gap-3 bg-gray-100 text-gray-800 
+                            px-5 py-2 rounded-lg w-full font-semibold hover:bg-gray-300 transition-colors cursor-pointer"
+                            >
+                                <img
+                                    src="https://www.svgrepo.com/show/475656/google-color.svg"
+                                    alt="google"
+                                    className="w-5 h-5"
+                                />
+                                Continue with Google
+                            </button>
+                        </div>
+
+
+
                         <p className='font-semibold pt-5 text-center'>Already Have An Account ?
                             <Link className='text-secondary' to='/login'> Login</Link></p>
 

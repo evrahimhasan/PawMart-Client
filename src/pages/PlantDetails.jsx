@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FaStar, FaWarehouse } from 'react-icons/fa';
 import { useParams } from 'react-router';
+import Loading from './Loading';
 
 const PlantDetails = () => {
     const { plantId } = useParams();
@@ -16,7 +17,7 @@ const PlantDetails = () => {
             });
     }, [plantId]);
 
-    if (!plant) return <p>Loading.....</p>
+    if (!plant) return <Loading></Loading>
 
 
 

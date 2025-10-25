@@ -1,12 +1,14 @@
-import React, { use, useState } from 'react';
+import React, { use, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import { FaEye } from 'react-icons/fa';
 import { IoEyeOff } from 'react-icons/io5';
 
+
 const Login = () => {
-    const { signIn, googleSignIn } = use(AuthContext)
+    const { signIn, googleSignIn, resetPassword } = use(AuthContext)
     const [show, setShow] = useState(false);
+    const emailRef = useRef(null)
     const location = useLocation()
     const navigate = useNavigate()
     console.log(location)
@@ -47,6 +49,20 @@ const Login = () => {
             });
     }
 
+    const handleForgetPassword = () => {
+        // console.log(emailRef.current.value);
+        const email = emailRef.current.value;
+        resetPassword(email)
+            .then(() => {
+                alert('Check your email')
+            })
+            .catch((error) => {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                alert(errorCode, errorMessage)
+            });
+    }
+
     return (
         <div className='flex justify-center min-h-screen items-center'>
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
@@ -60,6 +76,7 @@ const Login = () => {
                                 name='email'
                                 className="input"
                                 placeholder="Email"
+                                ref={emailRef}
                                 required
                             />
                         </div>
@@ -77,9 +94,11 @@ const Login = () => {
                             </span>
                         </div>
 
-                        <div><a className="link link-hover">Forgot password?</a></div>
+                        <div>
+                            <button onClick={handleForgetPassword} type='button' className='hover:underline cursor-pointer'>Forgot password?</button>
+                        </div>
 
-                        <button type='submit' className="btn  mt-4">Login</button>
+                        <button type='submit' className="btn  mt-4 bg-gradient-to-r from-green-600 to-green-800 text-white">Login</button>
 
 
 
@@ -94,8 +113,8 @@ const Login = () => {
                             <button
                                 type="button"
                                 onClick={handleGoogleSignIn}
-                                className="flex items-center justify-center gap-3 bg-white text-gray-800 
-                            px-5 py-2 rounded-lg w-full font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
+                                className="flex items-center justify-center gap-3 bg-gray-100 text-gray-800 
+                            px-5 py-2 rounded-lg w-full font-semibold hover:bg-gray-300 transition-colors cursor-pointer"
                             >
                                 <img
                                     src="https://www.svgrepo.com/show/475656/google-color.svg"
