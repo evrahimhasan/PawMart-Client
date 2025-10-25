@@ -1,8 +1,8 @@
 import React from "react";
 
 
-const Swiper = ({ plants }) => {
-    // console.log(plants);
+const Swiper = () => {
+
     return (
         <div>
             <div className="carousel ">
