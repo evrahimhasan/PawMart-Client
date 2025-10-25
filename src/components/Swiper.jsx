@@ -9,7 +9,9 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 const Swiper = ({ plants }) => {
     // console.log(plants);
     return (
-        <div></div>
+        <div>
+            
+        </div>
     );
 };
 

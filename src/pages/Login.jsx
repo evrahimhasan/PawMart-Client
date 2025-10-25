@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import { FaEye } from 'react-icons/fa';
 import { IoEyeOff } from 'react-icons/io5';
+import { toast } from 'react-toastify';
 
 
 const Login = () => {
@@ -11,19 +12,19 @@ const Login = () => {
     const emailRef = useRef(null)
     const location = useLocation()
     const navigate = useNavigate()
-    console.log(location)
+    // console.log(location)
 
     const handleLogin = (e) => {
         e.preventDefault()
         const form = e.target;
         const email = form.email.value;
         const password = form.password.value
-        console.log({ email, password });
+        // console.log({ email, password });
         signIn(email, password)
             .then(result => {
                 const user = result.user;
                 console.log(user);
-                alert('Logged in successfully')
+                toast.success('Logged in successfully')
                 navigate(`${location.state ? location.state : '/'}`)
                 // setUser(user)
             })
@@ -38,8 +39,8 @@ const Login = () => {
         googleSignIn()
             .then(result => {
                 const user = result.user;
-                console.log(user);
-                alert('Google signin successfully')
+                // console.log(user);
+                toast.success('Google signIn successfully')
                 navigate(`${location.state ? location.state : '/'}`)
             })
             .catch((error) => {

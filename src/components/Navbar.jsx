@@ -1,14 +1,15 @@
 import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
+import { toast } from 'react-toastify';
 
 const Navbar = () => {
     const { user, logOut } = use(AuthContext)
     const handleLogout = () => {
-        console.log('user try to logout');
+        // console.log('user try to logout');
         logOut()
             .then(() => {
-                alert('Logged out successfully')
+                toast.success('Logged out successfully')
             })
             .catch((error) => {
                 console.log(error);

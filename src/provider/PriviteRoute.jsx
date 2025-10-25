@@ -8,7 +8,7 @@ const PriviteRoute = ({ children }) => {
     const { user, loading } = use(AuthContext)
     const location = useLocation()
     // console.log(location);
-    console.log(user);
+    // console.log(user);
 
 
     if (loading) {

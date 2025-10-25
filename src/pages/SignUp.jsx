@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { FaEye } from "react-icons/fa";
 import { IoEyeOff } from "react-icons/io5";
+import { toast } from "react-toastify";
 
 const SignUp = () => {
     const { createUser, setUser, updateUser, googleSignIn } = use(AuthContext)
@@ -11,17 +12,17 @@ const SignUp = () => {
 
     const handleSignup = (e) => {
         e.preventDefault()
-        console.log(e.target)
+        // console.log(e.target)
         const form = e.target;
         const name = form.name.value;
         const photo = form.photo.value;
         const email = form.email.value;
         const password = form.password.value;
-        console.log({ name, photo, email, password });
+        // console.log({ name, photo, email, password });
 
         const regExp = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
         if (!regExp.test(password)) {
-            alert("Password must contain at least one uppercase letter, one lowercase letter, and be at least 6 characters long.");
+            toast.error("Password must contain at least one uppercase letter, one lowercase letter, and be at least 6 characters long.");
             return;
         }
 
@@ -33,6 +34,7 @@ const SignUp = () => {
                     .then(() => {
                         setUser({ ...user, displayName: name, photoURL: photo })
                         navigate('/')
+                        toast.success("SignUp Successful")
                     })
                     .catch((error) => {
                         console.log(error);
@@ -51,7 +53,7 @@ const SignUp = () => {
             .then(result => {
                 const user = result.user;
                 console.log(user);
-                alert('Google signin successfully')
+                alert('Google signUp successfully')
                 navigate(`${location.state ? location.state : '/'}`)
             })
             .catch((error) => {

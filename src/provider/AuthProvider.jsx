@@ -10,7 +10,7 @@ const AuthProvider = ({ children }) => {
 
     const googleProvider = new GoogleAuthProvider()
 
-    console.log(loading, user);
+    // console.log(loading, user);
 
     const createUser = (email, password) => {
         setLoading(true)
@@ -36,8 +36,10 @@ const AuthProvider = ({ children }) => {
 
 
     const updateUser = (updatedData) => {
+        // console.log(updatedData);
         return updateProfile(auth.currentUser, updatedData)
     }
+    
 
 
     const logOut = () => {
