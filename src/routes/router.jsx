@@ -7,6 +7,7 @@ import SignUp from "../pages/SignUp";
 import MyProfile from "../pages/MyProfile";
 import Plants from "../pages/Plants";
 import PriviteRoute from "../provider/PriviteRoute";
+import Error from "../components/Error";
 
 
 
@@ -47,16 +48,8 @@ export const router = createBrowserRouter([
         ]
     },
     {
-        path: '/auth',
-        element: <h1>Auth layout</h1>
-    },
-    {
-        path: '/tree',
-        element: <h1>Tree layout</h1>
-    },
-    {
         path: '/*',
-        element: <h1>Error 404</h1>
+        element: <Error></Error>
     }
 ])
 
