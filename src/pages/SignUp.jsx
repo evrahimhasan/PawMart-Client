@@ -52,7 +52,7 @@ const SignUp = () => {
         googleSignIn()
             .then(result => {
                 const user = result.user;
-                console.log(user);
+                // console.log(user);
                 alert('Google signUp successfully')
                 navigate(`${location.state ? location.state : '/'}`)
             })

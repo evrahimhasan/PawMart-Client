@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-    apiKey: "AIzaSyDaFFsIRru8ZsI244aXLO-aL1c6CwoEvcM",
-    authDomain: "green-nest-65caf.firebaseapp.com",
-    projectId: "green-nest-65caf",
-    storageBucket: "green-nest-65caf.firebasestorage.app",
-    messagingSenderId: "968090435577",
-    appId: "1:968090435577:web:e5b7bff6757bd29d640728"
+    apiKey:import.meta.env.VITE_apiKey,
+    authDomain:import.meta.env.VITE_authDomain,
+    projectId:import.meta.env.VITE_projectId,
+    storageBucket:import.meta.env.VITE_storageBucket,
+    messagingSenderId:import.meta.env.VITE_messagingSenderId,
+    appId:import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
