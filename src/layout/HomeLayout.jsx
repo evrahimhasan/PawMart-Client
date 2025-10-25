@@ -11,9 +11,6 @@ const HomeLayout = () => {
             <nav className='w-11/12 mx-auto my-3'>
                 <Navbar></Navbar>
             </nav>
-            {/* <header>
-                <Header></Header>
-            </header> */}
             <main className='flex-1 w-11/12 mx-auto my-3'>
                 <Outlet></Outlet>
             </main>

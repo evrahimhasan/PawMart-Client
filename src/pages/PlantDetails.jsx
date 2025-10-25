@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FaStar, FaWarehouse } from 'react-icons/fa';
 import { useParams } from 'react-router';
 import Loading from './Loading';
+import { toast } from 'react-toastify';
 
 const PlantDetails = () => {
     const { plantId } = useParams();
@@ -24,7 +25,7 @@ const PlantDetails = () => {
     const handleBookConsultation = (e) => {
         e.preventDefault();
         e.target.reset();
-        alert('✅ Consultation booked successfully!');
+        toast.success('Consultation booked successfully!');
     }
     return (
         <section className=' w-11/12 mx-auto my-10 space-y-5'>
