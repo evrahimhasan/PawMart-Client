@@ -19,9 +19,9 @@ const SignUp = () => {
         const password = form.password.value;
         console.log({ name, photo, email, password });
 
-        const regExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{6,}$/;
+        const regExp = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
         if (!regExp.test(password)) {
-            alert("Password must be at least 6 characters long and include uppercase, lowercase, number, and special character.");
+            alert("Password must contain at least one uppercase letter, one lowercase letter, and be at least 6 characters long.");
             return;
         }
 
