@@ -1,13 +1,13 @@
 import { createBrowserRouter } from "react-router";
 import HomeLayout from "../layout/HomeLayout";
 import Home from "../pages/Home";
-import PlantDetails from "../pages/PlantDetails";
 import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
 import MyProfile from "../pages/MyProfile";
-import Plants from "../pages/Plants";
 import PriviteRoute from "../provider/PriviteRoute";
 import Error from "../components/Error";
+import Pets from "../pages/Pets";
+import PetsDetails from "../pages/PetsDetails";
 
 
 
@@ -22,8 +22,8 @@ export const router = createBrowserRouter([
                 element: <Home></Home>
             },
             {
-                path: '/plants',
-                element: <Plants></Plants>
+                path: '/pets',
+                element: <Pets></Pets>
             },
             {
                 path: '/login',
@@ -36,7 +36,7 @@ export const router = createBrowserRouter([
             {
                 path: '/plants/:plantId',
                 element: <PriviteRoute>
-                    <PlantDetails></PlantDetails>
+                    <PetsDetails></PetsDetails>
                 </PriviteRoute>
             },
             {

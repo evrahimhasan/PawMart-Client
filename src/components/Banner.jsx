@@ -1,7 +1,7 @@
 import React from "react";
 
 
-const Swiper = () => {
+const Banner = () => {
 
     return (
         <div>
@@ -67,4 +67,4 @@ const Swiper = () => {
     );
 };
 
-export default Swiper;
+export default Banner;

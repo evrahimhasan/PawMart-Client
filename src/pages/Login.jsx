@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 
 
 const Login = () => {
-    const { signIn, googleSignIn, resetPassword } = use(AuthContext)
+    const { signIn, googleSignIn } = use(AuthContext)
     const [show, setShow] = useState(false);
     const emailRef = useRef(null)
     const location = useLocation()
@@ -50,19 +50,6 @@ const Login = () => {
             });
     }
 
-    const handleForgetPassword = () => {
-        // console.log(emailRef.current.value);
-        const email = emailRef.current.value;
-        resetPassword(email)
-            .then(() => {
-                alert('Check your email')
-            })
-            .catch((error) => {
-                const errorCode = error.code;
-                const errorMessage = error.message;
-                alert(errorCode, errorMessage)
-            });
-    }
 
     return (
         <div className='flex justify-center min-h-screen items-center'>
@@ -93,10 +80,6 @@ const Login = () => {
                             <span onClick={() => setShow(!show)} className="absolute right-7 top-8 cursor-pointer z-50">
                                 {show ? <IoEyeOff className="h-4 w-4"></IoEyeOff> : <FaEye className="h-4 w-4"></FaEye>}
                             </span>
-                        </div>
-
-                        <div>
-                            <button onClick={handleForgetPassword} type='button' className='hover:underline cursor-pointer'>Forgot password?</button>
                         </div>
 
                         <button type='submit' className="btn  mt-4 bg-gradient-to-r from-green-600 to-green-800 text-white">Login</button>

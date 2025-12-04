@@ -25,10 +25,9 @@ const Navbar = () => {
             <div className="nav flex gap-5">
                 <NavLink to="/" className={({ isActive }) => isActive ?
                     "text-green-500 underline" : ""}>Home</NavLink>
-                <NavLink to="/plants" className={({ isActive }) => isActive ?
-                    "text-green-500 underline" : ""}>Plants</NavLink>
-                <NavLink to="/myprofile" className={({ isActive }) => isActive ?
-                    "text-green-500 underline" : ""}>My Profile</NavLink>
+                <NavLink to="/pets" className={({ isActive }) => isActive ?
+                    "text-green-500 underline" : ""}>Pets & Supplies</NavLink>
+
             </div>
 
             <div className='flex justify-center items-center gap-4'>

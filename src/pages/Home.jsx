@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import Swiper from '../components/Swiper';
-import PlantCare from '../components/PlantCare';
-import MeetExperts from '../components/MeetExperts';
-import PlantOfWeek from '../components/PlantOfWeek';
+import MeetExperts from '../components/PetHeroes';
+import Banner from '../components/Banner';
+import WhyAdopt from '../components/WhyAdopt';
 
 const Home = () => {
     const [plants, setPlants] = useState([]);
@@ -15,7 +14,7 @@ const Home = () => {
     }, []);
     return (
         <>
-            <Swiper plants={plants}></Swiper>
+            <Banner plants={plants}></Banner>
             <div className="space-y-12">
                 <section className="text-center">
                     <h2 className="text-3xl font-bold text-green-700 mb-6">Top Rated Indoor Plants</h2>
@@ -48,11 +47,9 @@ const Home = () => {
                 py-3 px-4 text-[16px] text-white">Show All</Link>
                 </div>
 
-                <PlantCare></PlantCare>
+                <WhyAdopt></WhyAdopt>
 
                 <MeetExperts></MeetExperts>
-
-                <PlantOfWeek></PlantOfWeek>
 
             </div>
         </>

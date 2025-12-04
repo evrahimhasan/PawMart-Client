@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
 
-const Plants = () => {
+const Pets = () => {
     const [plants, setPlants] = useState([]);
 
     useEffect(() => {
@@ -47,4 +47,4 @@ const Plants = () => {
     );
 };
 
-export default Plants;
+export default Pets;

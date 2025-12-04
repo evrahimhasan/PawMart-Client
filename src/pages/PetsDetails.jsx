@@ -4,7 +4,7 @@ import { useParams } from 'react-router';
 import Loading from './Loading';
 import { toast } from 'react-toastify';
 
-const PlantDetails = () => {
+const PetsDetails = () => {
     const { plantId } = useParams();
     const [plant, setPlant] = useState(null);
     // console.log(plantId);
@@ -79,35 +79,35 @@ const PlantDetails = () => {
 
 
 
-                <div className='mt-10 bg-white p-6 rounded-xl shadow'>
-                    <h2 className='text-2xl mb-4 text-green-600'>Book Consultation</h2>
-                    <form onSubmit={handleBookConsultation} className='space-y-4 max-w-md'>
-                        {/* Name */}
-                        <div>
-                            <label className='block font-medium mb-1'>Name</label>
-                            <input className='w-full p-2 rounded border border-gray-300'
-                                type="text"
-                                name='name'
-                                placeholder='Your Name'
-                                required />
-                        </div>
-                        {/* Email */}
-                        <div>
-                            <label className='block font-medium mb-1'>Email</label>
-                            <input className='w-full p-2 rounded border border-gray-300'
-                                type="email"
-                                name='email'
-                                placeholder='Your Email'
-                                required />
-                        </div>
-                        <button className='btn bg-gradient-to-r from-green-600 to-green-800 
+            <div className='mt-10 bg-white p-6 rounded-xl shadow'>
+                <h2 className='text-2xl mb-4 text-green-600'>Book Consultation</h2>
+                <form onSubmit={handleBookConsultation} className='space-y-4 max-w-md'>
+                    {/* Name */}
+                    <div>
+                        <label className='block font-medium mb-1'>Name</label>
+                        <input className='w-full p-2 rounded border border-gray-300'
+                            type="text"
+                            name='name'
+                            placeholder='Your Name'
+                            required />
+                    </div>
+                    {/* Email */}
+                    <div>
+                        <label className='block font-medium mb-1'>Email</label>
+                        <input className='w-full p-2 rounded border border-gray-300'
+                            type="email"
+                            name='email'
+                            placeholder='Your Email'
+                            required />
+                    </div>
+                    <button className='btn bg-gradient-to-r from-green-600 to-green-800 
                 py-3 px-4 text-[16px] text-white'
-                            type='submit'>Book Now</button>
-                    </form>
-                </div>
+                        type='submit'>Book Now</button>
+                </form>
+            </div>
         </section>
 
     );
 };
 
-export default PlantDetails;
+export default PetsDetails;
